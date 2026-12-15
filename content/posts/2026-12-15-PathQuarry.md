@@ -9,6 +9,8 @@ I am currently working on a cloud privilege escalation tool I named PathQuarry. 
 I also recently gave some talks on PathQuarry, so feel free to watch for a tldr:
 [PathQuarry](https://youtu.be/OG6xCfr1XlQ?si=LbfFOZmGYubKvAG-)
 
+A quick note on the tool: in previous talks I mention that PathQuarry uses both reinforcement learning and Datalog to find and rank privilege escalation paths as two layers but over time I realized I didn't need reinforcement learning to priotize attack paths since Datalog can do this regardless. The tool now only uses Datalog/Soufflé. I will go into these design choices in the initial design and approach sections. 
+
 ## Unpacking some definitions
 
 There are a lot of terms and definitions when working with identity and access management (IAM) and cloud security. For this blog post, I will be defining a few upfront:
@@ -58,7 +60,7 @@ PathQuarry is a system that is designed to solve this ever-expanding attack surf
 At first, we thought about taking a reinforcement learning (RL)/Q-learning approach. An early concept looked like this:
 
 ![In this early prototype with just 6 network nodes, an agent moves from one compromised host to servers and eventual exit through incentivized paths. The agent was given more points when optimized for the least amount of nodes needed to traverse the network while compromising the higher value targets.](/images/q_networkattackgraph.png)
-In this early prototype with just 6 network nodes, an agent moves from one compromised host to servers and eventual exit through incentivized paths. The agent was given more points when optimized for the least amount of nodes needed to traverse the network while compromising the higher value targets. Using RL/Q-learning was tempting for generalization for a problem but our tool didn’t need that. The Q-learning approach also felt like a lot of maintenance such as retraining and re-validating every time we needed to add a new schema. This would also likely degrade existing schemas. Ultimately, the main disadvantage of using Q-learning was its probabilistic nature. A deterministic and reproducible approach was preferable for finding and justifying security misconfigurations. 
+In this early prototype with just 6 network nodes, an agent moves from one compromised host to servers and eventual exit through incentivized paths. The agent was given more points when optimized for the least amount of nodes needed to traverse the network while compromising the higher value targets. Using RL/Q-learning was tempting for generalization and path ranking but path ranking can be done with Datalog and generalization was not necessary for the problem we are trying to solve. The Q-learning approach also felt like a lot of maintenance such as retraining and re-validating every time we needed to add a new schema. This would also likely degrade existing schemas. Ultimately, the main disadvantage of using Q-learning was its probabilistic nature. A deterministic and reproducible approach was preferable for finding and justifying security misconfigurations. 
 
 ## Our Approach
 

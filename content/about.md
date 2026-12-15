@@ -9,7 +9,7 @@ I am a security researcher and PhD student at Dartmouth College advised by Serge
 
 ## Research Interests
 
-At the moment, I am interested in researching attack graphs and cloud security. Currently I am working on a determinative cloud attack graph traversal using Datalog. I am also interested in machine learning security, specifically data poisoning. Check out my talks on data poisoning and data poisoning visualization.
+At the moment, I am interested in researching attack graphs and cloud security. Currently I am working on a deterministic cloud attack graph traversal using Datalog. I am also interested in machine learning security, specifically data poisoning. Check out my talks on data poisoning and data poisoning visualization.
 
 
 ## Get In Touch
