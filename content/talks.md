@@ -5,7 +5,7 @@ draft = false
 
 ## PathQuarry: Watching RL Agents Discover Cloud Privilege Escalation (2026)
 
-First security talk on PathQuarry, a tool I built as an academic collabration to find privilege escalation paths in cloud environments through misconfigurations.
+First security talk on PathQuarry, a tool I built as an academic collaboration to find privilege escalation paths in cloud environments through misconfigurations.
 
 [Recording](https://youtu.be/OG6xCfr1XlQ?si=7rGjed9LqlkiVyoI)
 
