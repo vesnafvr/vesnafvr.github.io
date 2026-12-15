@@ -12,7 +12,7 @@
     <div class="bio">
     <p>Security researcher and PhD student at Dartmouth College. Feel free to contact me at <a href="mailto:maria.a.khodak@gmail.com">maria.a.khodak@gmail.com</a>.</p>
     </div>
-    <div class="section-title">{{ index $.Site.Data.l10n "posts" }}</div>
+    <div class="section-title">{{ index hugo.Data.l10n "posts" }}</div>
     <div class="posts-list">
         {{ $posts_pages := where site.RegularPages "Type" "posts" }}
         {{ range first 3 $posts_pages }}
@@ -31,10 +31,10 @@
 <!--
 <section class="works" id="works">
 
-    <div class="section-title">{{ index $.Site.Data.l10n "works" }}</div>
+    <div class="section-title">{{ index hugo.Data.l10n "works" }}</div>
 
     <div class="works-list">
-        {{ range .Site.Data.works.works }}
+        {{ range hugo.Data.works.works }}
         <div class="works-item">
             <div class="works-title">
                 <div class="works-title-content"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></div>
