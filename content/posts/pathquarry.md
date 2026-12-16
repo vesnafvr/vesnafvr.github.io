@@ -42,7 +42,7 @@ A misconfiguration occurs when a security setting or multiple security settings 
 
 1. An attacker compromises an AWS account or another cloud provider’s user account. 
 2. The attacker, as the user, invokes the AttachUserPolicy. 
-3. AttachUserPolicy allows a user to attach any managed policy to any IAM user, including themselves, 
+3. AttachUserPolicy allows a user to attach any managed policy to any IAM user, including themselves.
 4. The attacker attaches the AdministratorAccess policy to their own IAM user.
 5. The attacker may gain full administrative access to the AWS account.
 
