@@ -4,7 +4,7 @@ draft = false
 title = "Escalating Privileges in Cloud Infrastructure with PathQuarry"
 +++
 
-I am currently working on a cloud privilege escalation tool I named PathQuarry. I’m running PathQuarry on publicly known vulnerable systems that discover misconfigurations and explore attack chains in cloud environments. I have also started testing PathQuarry on public open-source repositories and a major telecommunications network that has given me permission to test. Today, cloud environments often have misconfigurations that let attackers pivot between roles, escalate admin privileges, and pivot within account boundaries. These are difficult to identify because individual misconfigurations look benign in isolation but become dangerous when chained across multiple services. 
+I am currently working on a cloud privilege escalation tool I named PathQuarry. Cloud environments often have misconfigurations that let attackers pivot between roles, escalate admin privileges, and pivot within account boundaries. These are difficult to identify because individual misconfigurations look benign in isolation but become dangerous when chained across multiple services. PathQuarry seeks to find and chain together these misconfigurations to achieve cloud privilege escalation. It is currently being run on public open-source repositories and a major telecommunications network that has given me permission to test. 
 
 I also recently gave some talks on PathQuarry, so feel free to watch for a tldr:
 [PathQuarry](https://youtu.be/OG6xCfr1XlQ?si=LbfFOZmGYubKvAG-)
