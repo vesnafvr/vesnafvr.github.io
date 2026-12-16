@@ -25,4 +25,4 @@ Interacting with data poisoning visually.
 
 Using network visualizations to explore how data poisoning changes datasets and their relationships.
 
-[Recording](https://www.youtube.com/watch?v=7z6YAgggw-o) | [Write-up]({{< relref "posts/2025-07-22-Visualizing-Data-Poisoning-with-Networks.md" >}})
+[Recording](https://www.youtube.com/watch?v=7z6YAgggw-o) | [Write-up]({{< relref "posts/Visualizing-Data-Poisoning-with-Networks.md" >}})
