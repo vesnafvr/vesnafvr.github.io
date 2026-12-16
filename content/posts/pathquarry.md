@@ -4,25 +4,26 @@ draft = false
 title = "Escalating Privileges in Cloud Infrastructure with PathQuarry"
 +++
 
-I am currently working on a cloud privilege escalation tool I named PathQuarry. Cloud environments often have misconfigurations that let attackers pivot between roles, escalate admin privileges, and pivot within account boundaries. These are difficult to identify because individual misconfigurations look benign in isolation but become dangerous when chained across multiple services. PathQuarry seeks to find and chain together these misconfigurations to achieve cloud privilege escalation. It is currently being run on public open-source repositories and tested by a major telecommunications network. 
+I am currently working on a cloud privilege escalation tool I named PathQuarry. Cloud environments often have misconfigurations that let attackers pivot between roles, escalate to admin privileges, and pivot within account boundaries. These are difficult to identify because individual misconfigurations look benign in isolation but become dangerous when chained across multiple services. PathQuarry seeks to find and chain together these misconfigurations to achieve cloud privilege escalation. It is currently being run on public open-source repositories and tested by a major telecommunications network. 
 
 I also recently gave some talks on PathQuarry, so feel free to watch for a tldr:
 [PathQuarry](https://youtu.be/OG6xCfr1XlQ?si=LbfFOZmGYubKvAG-)
 
-A quick note on the tool: in previous talks I mention that PathQuarry uses both reinforcement learning and Datalog to find and rank privilege escalation paths as two layers but over time I realized I didn't need reinforcement learning to priotize attack paths since Datalog can do this regardless. The tool now only uses Datalog/Soufflé. I will go into these design choices in the initial design and approach sections. 
-
 ## Unpacking some definitions
 
 There are a lot of terms and definitions when working with identity and access management (IAM) and cloud security. For this blog post, I will be defining a few upfront:
-* Misconfiguration - an error or insecure setting in how cloud resources, permissions, or security controls are set up, which can expose systems to unauthorized access. What makes misconfigurations different from software bugs or traditional security vulnerabilities is that they stem from how services are deployed or managed. Often customer-side settings under the shared responsibility model fall short of security best practices.
-* Identity and Access Management (IAM) - framework of policies, processes, tools, and resources that verify digital identities and control what these identities access
-* Attack chain/Attack path - a sequence of actions an attacker takes to break into a system and reach a final goal
-* Users - digital identity that represents a person, or a specific application/service that interacts with a system, other applications, or data
-* Resources - protected digital assets such as applications, tools, data, files, infra, compute, network, and hardware
-* Roles - a set of access permissions that define what actions an identity/user can perform on specific resources
-* Principals - describe who the users and roles are
-* Policies - rules and documents that describe who or what can access resources and what actions they are allowed or not allowed to perform
+* Misconfiguration - an error or insecure setting in how cloud resources, permissions, or security controls are set up, which can expose systems to unauthorized access. What makes misconfigurations different from software bugs or traditional security vulnerabilities is that they stem from how services are deployed or managed. 
+* Identity and Access Management (IAM) - framework of policies, processes, tools, and resources that verify digital identities and control what these identities access.
+* Attack chain/Attack path - a sequence of actions an attacker takes to break into a system and reach a final goal.
+* Users - digital identity that represents a person, or a specific application/service that interacts with a system, other applications, or data.
+* Resources - protected digital assets such as applications, tools, data, files, infra, compute, network, and hardware.
+* Roles - a set of access permissions that define what actions an identity/user can perform on specific resources.
+* Principals - describe who the users and roles are.
+* Policies - rules and documents that describe who or what can access resources and what actions they are allowed or not allowed to perform.
+* Datalog - declarative programming language that is a subset of Prolog primarily used to query and infer new facts from relational data.
+* Soufflé - another declarative programming language and engine that is modeled after Datalog to do large-scale static program analysis.
 
+### Policies
 An allowed decision based on a policy intersects principals and policies. Policy text defined by different cloud providers can also look permissive in some way but still deny access. These principals, policies, and resources contribute to the identity and access management state. Our goal is to evaluate this state for reachability. 
 
 ![Here’s a pretty cool little graphic of AWS IAM generated by my friend Graham’s skill file.](/images/gramawsiam.png)
@@ -39,7 +40,13 @@ A misconfiguration occurs when a security setting or multiple security settings 
 
 ![Diagram of an AttachUserPolicy privilege escalation chain.](/images/attachuserpolicyattack.png)
 
-An attacker compromises an AWS account or another cloud provider’s user account. The attacker, as the user, invokes the AttachUserPolicy, which can escalate privileges because AttachUserPolicy allows a user to attach any managed policy to any IAM user, including themselves, which enables the user to escalate their privileges by attaching high-privilege policies, such as AdministratorAccess to their own account, thereby possibly gaining full administrative access within the AWS environment. Every attack chain like this begins as a misconfiguration but not every misconfiguration becomes an attack chain.
+1. An attacker compromises an AWS account or another cloud provider’s user account. 
+2. The attacker, as the user, invokes the AttachUserPolicy. 
+3. AttachUserPolicy allows a user to attach any managed policy to any IAM user, including themselves, 
+4. The attacker attaches the AdministratorAccess policy to their own IAM user.
+5. The attacker may gain full administrative access to the AWS account.
+
+ Every attack chain like this begins as a misconfiguration but not every misconfiguration becomes an attack chain.
 
 ## Goals/Questions to Answer
 The initial question that began this project was: given a graph of practical infrastructure, what would an attacker go for first? While working on this project, we discovered more research questions to answer:
