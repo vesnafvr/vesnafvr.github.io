@@ -1,7 +1,7 @@
 +++
 date =  '2026-12-15T08:00:00-05:00'
 draft = false
-title = "Escalating Privileges in Cloud Infrastructure with PathQuarry"
+title = "PathQuarry"
 +++
 
 I am currently working on a cloud privilege escalation tool I named PathQuarry. Cloud environments often have misconfigurations that let attackers pivot between roles, escalate to admin privileges, and pivot within account boundaries. These are difficult to identify because individual misconfigurations look benign in isolation but become dangerous when chained across multiple services. PathQuarry seeks to find and chain together these misconfigurations to achieve cloud privilege escalation. It is currently being run on public open-source repositories and tested by a major telecommunications network. 
